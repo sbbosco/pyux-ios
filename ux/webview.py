@@ -162,6 +162,7 @@ class WebView(View):
         webview_config.preferences.setValue_forKey_(self.allowscript,
             'javaScriptEnabled')
 
+        # ruff: disable[BLE001]
         try:
             message_handler = get_message_handler()
             custom_message_handler = message_handler.new()
@@ -170,6 +171,7 @@ class WebView(View):
         except Exception:
             print(str(sys.exc_info()))
             print('WKScriptMessageHandler protocol is not available')
+        # ruff: enable[BLE001]
 
         self.webview = self.wkclass.alloc().\
             initWithFrame_configuration_(
