@@ -33,8 +33,8 @@ class View(ViewCore):
         viewclass = get_view()
         self.native = viewclass.alloc().init()
         self.native.interface = self
-        for arg in kwargs:
-            if self.viewattrs(arg, kwargs[arg]):
+        for arg, value in kwargs.items():
+            if self.viewattrs(arg, value):
                 continue
 
         self.controller = None
