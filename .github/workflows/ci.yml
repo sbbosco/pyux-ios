@@ -11,6 +11,6 @@ jobs:
       - uses: codespell-project/actions-codespell@v2
         with:
           ignore_words_list: parms
-      - uses: astral-sh/ruff-action@v4.0.0
+      - uses: astral-sh/ruff-action@v4.1.0
         with:
           args: check --extend-select=I,W --ignore=F403
