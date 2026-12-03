@@ -1,6 +1,6 @@
 import ux
 import ux.alerts as console
-import ux.keychain as keychain
+from ux import keychain
 
 
 def prompt_value1(sender):

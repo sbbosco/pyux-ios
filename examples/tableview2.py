@@ -5,7 +5,7 @@ import ux
 with open('uxdocs.json') as in_file:
     uxdocs = json.load(in_file)
 
-class TableView2():
+class TableView2:
 
     def __init__(self):
         self.tv = ux.TableView()

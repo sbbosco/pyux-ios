@@ -10,7 +10,7 @@ A Pythonista style ListDataSource is included to aid with Pythonista script migr
 with open('uxdocs.json') as in_file:
     uxdocs = json.load(in_file)
 
-class TableView1():
+class TableView1:
 
     def __init__(self):
         self.tv = ui.TableView()
@@ -61,10 +61,10 @@ class TableView1():
         }
 
     def tableview_did_select(self, sender):
-        print('row %d selected' % self.tv.selected_rows[0][1])
+        print(f'row {self.tv.selected_rows[0][1]!s} selected')
 
     def tableview_accessory_action(self, sender):
-        print('accessory row %d selected' % self.tv.selected_rows[0][1])
+        print(f'accessory row {self.tv.selected_rows[0][1]!s} selected')
 
 
 TableView1()
