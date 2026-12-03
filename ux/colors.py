@@ -14,6 +14,7 @@ def uicolor(color):
             else:
                 return None
         else:
+            # ruff: disable[BLE001]
             color = color.lower()
             if color == 'clear':
                 return UIColor.clearColor
@@ -135,6 +136,7 @@ def uicolor(color):
                     return UIColor.systemYellowColor()
                 except Exception:
                     return UIColor.systemYellowColor
+            # ruff: enable[BLE001]
 
     elif isinstance(color, tuple):
         return UIColor.colorWithRed(color[0], green=color[1], blue=color[2], alpha=color[3])
