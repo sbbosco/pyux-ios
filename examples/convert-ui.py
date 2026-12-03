@@ -1,10 +1,11 @@
 import time
 
+from ux.dialogs import dialogs
+from ux import keychain
 import ux as ui
 import ux.alerts as console
-from ux import keychain
 #import ux.keychain as keychain
-from ux.dialogs import dialogs
+#from ux.dialogs import dialogs
 
 
 @ui.in_background
