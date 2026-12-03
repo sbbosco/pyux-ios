@@ -46,28 +46,28 @@ class Button(ViewCore):
             self.native.frame = CGRect(CGPoint(10, 10), CGSize(120, 40))
 
         self.controller = None
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'action':
-                if isinstance(kwargs[arg], Callable):
-                    self.action = kwargs[arg]
+                if isinstance(value, Callable):
+                    self.action = value
                 else:
                     print('action must be callable')
             elif arg == 'enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             elif arg == 'font':
-                self.font = kwargs[arg]
+                self.font = value
             elif arg == 'image':
-                self.image = kwargs[arg]
+                self.image = value
             elif arg == 'menu':
-                self.menu = kwargs[arg]
+                self.menu = value
             elif arg == 'tint_color':
-                self.tint_color = kwargs[arg]
+                self.tint_color = value
             elif arg == 'title':
-                self.title = kwargs[arg]
+                self.title = value
             elif arg == 'background_image':
                 dprint(arg + ' not implemented')
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('invalid button argument: ' + arg)
 
     def on_action(self, sender):
