@@ -2,12 +2,12 @@ ux.SplitView
 ============
 
 ```
-# primary | secordary
+# primary | secondary
 splitview = ux.SplitView('double')  # init with 2 or 'double' creates 2 column SplitView
 ```
 
 ```
-# primary | supplementary | secordary
+# primary | supplementary | secondary
 splitview = ux.SplitView(3)  # init with 3 or 'triple' creates 3 column SplitView
 ```
 
@@ -88,7 +88,7 @@ SplitView.**set_view**(view, column)
 - column
   - 0 or 'primary'
   - 1 or 'supplementary'
-  - 2 or 'secordary'
+  - 2 or 'secondary'
   - 3 or 'compact'
 
 
@@ -110,13 +110,13 @@ SplitView.**show_column**(column)
 
 - 0 or 'primary'
 - 1 or 'supplementary'
-- 2 or 'secordary'
+- 2 or 'secondary'
 
 SplitView.**hide_column**(column)
 
 - 0 or 'primary'
 - 1 or 'supplementary'
-- 2 or 'secordary'
+- 2 or 'secondary'
 
 SplitView.**show_primary**()
 
@@ -126,9 +126,9 @@ SplitView.**show_supplementary**()
 
 - Show supplementary column
 
-SplitView.**show_secordary**()
+SplitView.**show_secondary**()
 
-- Show secordary column()
+- Show secondary column()
 
 SplitView.**collapsed**()
 

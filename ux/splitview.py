@@ -115,7 +115,7 @@ class SplitView():
     def show_supplementary(self):
         self.controller.showColumn(1)
 
-    def show_secordary(self):
+    def show_secondary(self):
         self.controller.showColumn(2)
 
     @property
@@ -245,7 +245,7 @@ class SplitView():
                 return 0
             elif value == 'supplementary':
                 return 1
-            elif value == 'secordary':
+            elif value == 'secondary':
                 return 2
             elif value == 'compact':
                 return 3

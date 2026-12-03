@@ -155,7 +155,7 @@ class TableView2():
             self.webview.load_html(HTML.replace('{body}', html))
         else:
             self.webview.load_html(HTML.replace('{body}', 'error'))
-        self.parent.show_secordary(None)
+        self.parent.show_secondary(None)
 
     def table_accessory_action(self, sender):
         print('accessory row %d selected' % self.tv.selected_rows[0][1])
@@ -271,7 +271,7 @@ class UXDocs():
 
             self.split.set_view(self.table1.tv, 'primary')
             self.split.set_view(self.table2.tv, 'supplementary')
-            self.split.set_view(self.webview, 'secordary')
+            self.split.set_view(self.webview, 'secondary')
 
             if sw > 580:
                 self.split.present('sheet')
@@ -290,9 +290,9 @@ class UXDocs():
         else:
             self.split.show_column('supplementary')
 
-    def show_secordary(self, sender):
+    def show_secondary(self, sender):
         if self.split.collapsed:
-            self.split.show_column('secordary')
+            self.split.show_column('secondary')
 
     def did_appear(self):
         self.split.show_column('primary')
