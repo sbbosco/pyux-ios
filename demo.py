@@ -5,7 +5,7 @@ import time
 import ux
 
 
-class Launcher():
+class Launcher:
 
     def __init__(self):
         self.tv = ux.TableView()
@@ -35,14 +35,14 @@ class Launcher():
     def refresh(self, sender=None):
         self.dsitems = []
         try:
-            _, folders, files = next(os.walk(self.path))
+            _, _folders, files = next(os.walk(self.path))
         except Exception as e:
             print(f'access denied: {e}')
             return
 
         files = sorted(files, key=lambda s: s.lower())
         for file in files:
-            if not os.path.splitext(file)[1] == '.py':
+            if os.path.splitext(file)[1] != '.py':
                 continue
             title = (os.path.splitext(file)[0]).title()
             fullname = os.path.join(self.path, file)
@@ -71,7 +71,7 @@ class Launcher():
         ux.asyncq(_run_async)
 
     def tableview_select(self, sender):
-        print('row %d selected' % self.tv.selected_rows[0][1])
+        print(f'row {self.tv.selected_rows[0][1]} selected')
         filename = self.tv.data[self.tv.selected_rows[0][1]]['filename']
         self.run_py3(os.path.join(self.path, filename))
 
