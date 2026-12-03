@@ -27,7 +27,7 @@ def get_splitview():
 
         return uxSplitView
 
-class SplitView():
+class SplitView:
 
     def __init__(self, style='double'):
         splitcls = get_splitview()
@@ -46,7 +46,7 @@ class SplitView():
         if isinstance(view, TabBar):
             if colnum != 2:
                 print('TabBar can not be assigned to primary or supplementary columns')
-                return None
+                return
 
         def setvc(self_):
             self.controller.setViewController_forColumn_(view.controller, colnum)

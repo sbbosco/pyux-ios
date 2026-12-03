@@ -4,7 +4,7 @@ from .core import asyncq, topvc
 from .uikit import UIColor, UITabBarController
 
 
-class TabBar():
+class TabBar:
 
     def __init__(self):
         self.controller = UITabBarController.alloc().init()

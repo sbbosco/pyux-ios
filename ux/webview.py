@@ -1,4 +1,3 @@
-#coding: utf-8
 
 """
 adapted from: https://github.com/mikaelho/pythonista-webview
@@ -66,7 +65,6 @@ def get_message_handler():
                 name = str(wk_message.name)
                 content = str(wk_message.body)
                 self.interface.webview_message_received({ 'name': name, 'content': content })
-                return None
 
         return CustomMessageHandler
 

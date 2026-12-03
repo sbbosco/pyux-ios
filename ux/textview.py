@@ -100,12 +100,10 @@ class TextView(ViewCore):
     def keyboard_will_change(self, kbframe):
         kbx, kby, kbw, kbh = kbframe
         #print('-kbh-', kbh)
-        return
 
     def update_kb_height(self, h):
         #print( '-- update keyboard --', h)
-        if h < 0:
-            h = 0
+        h = max(h, 0)
         self.content_inset = (0, 0, h, 0)
 
     @property

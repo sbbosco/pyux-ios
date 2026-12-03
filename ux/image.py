@@ -4,7 +4,7 @@ from .core import media_path
 from .uikit import UIImage
 
 
-class Image():
+class Image:
 
     def named(name):
 

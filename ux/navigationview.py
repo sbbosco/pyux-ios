@@ -121,7 +121,7 @@ def get_nav():
         return uxNavController
 
 
-class NavigationView():
+class NavigationView:
 
     def __init__(self, view):
         def _init(_self):
@@ -154,7 +154,7 @@ class NavigationView():
 
         if isinstance(view, TabBar):
             print('TabBar can not be assigned NavigationView')
-            return None
+            return
 
         if hasattr(view, 'name'):
             self.name = view.name
@@ -173,7 +173,6 @@ class NavigationView():
         self.controller.dismissViewControllerAnimated_completion_(True, None)
         self.controller.release()
         dprint('done')
-        return
 
     def left_button_items(self):
         dprint('left nav')

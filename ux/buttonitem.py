@@ -9,7 +9,7 @@ from .uikit import (
 )
 
 
-class ButtonItem():
+class ButtonItem:
     def __init__(self, title=None, image=None, action=None, menu=None, enabled=True, tint_color=None):
         self.action_handler = None
         if action:

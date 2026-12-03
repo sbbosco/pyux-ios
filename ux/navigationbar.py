@@ -12,7 +12,7 @@ from .uikit import (
 from .viewcore import ViewCore
 
 
-class NavigationItem():
+class NavigationItem:
     def __init__(self, title='Navbar.Title'):
         self.native = UINavigationItem.alloc().initWithTitle_(title)
 

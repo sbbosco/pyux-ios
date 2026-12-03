@@ -155,9 +155,7 @@ def get_tableview():
                         tableView.selectRowAtIndexPath_animated_scrollPosition_(indexPath, False, 0)
                         if self.interface.tableview_delete:
                             self.interface.tableview_delete(tableView, indexPath.section, indexPath.row)
-                    elif editingStyle == UITableViewCellEditingStyleInsert:
-                        pass
-                    elif editingStyle == UITableViewCellEditingStyleNone:
+                    elif editingStyle == UITableViewCellEditingStyleInsert or editingStyle == UITableViewCellEditingStyleNone:
                         pass
 
             @objc_method
@@ -416,7 +414,7 @@ class TableView(ViewCore):
         menu_action.title = ' '
         menuactions.append(menu_action)
 
-        menu = UIMenu.menuWithTitle(str('Actions'), children=menuactions)
+        menu = UIMenu.menuWithTitle('Actions', children=menuactions)
         return menu.ptr.value
 
     def sub_menu(self, title, items):

@@ -30,7 +30,7 @@ class ListDataSourceList (list):
         self.datasource.reload()
 
 
-class ListDataSource (object):
+class ListDataSource :
     def __init__(self, items=None):
         self.tableview = None
         self.reload_disabled = False

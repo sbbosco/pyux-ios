@@ -137,9 +137,7 @@ def in_background(fn):
         def _run():
             return fn(*args, **kwargs)
 
-        if current_thread().name.startswith('Main') and options['toga']:
-            return _in_background(_run)
-        elif current_thread().name.startswith('Dummy'):
+        if current_thread().name.startswith('Main') and options['toga'] or current_thread().name.startswith('Dummy'):
             return _in_background(_run)
         else:
             return(fn(*args, **kwargs))
@@ -152,9 +150,7 @@ def on_main_thread(fn):
         def _run(_self):
             return fn(*args, **kwargs)
 
-        if not current_thread().name.startswith('Main') and options['toga']:
-            return asyncq(_run)
-        elif not current_thread().name.startswith('Dummy'):
+        if not current_thread().name.startswith('Main') and options['toga'] or not current_thread().name.startswith('Dummy'):
             return asyncq(_run)
         else:
             return(fn(*args, **kwargs))
@@ -227,7 +223,7 @@ def will_block(callback):
 
     return False
 
-class waitModal():
+class waitModal:
     def __init__(self):
         self.done = False
         self.result = None

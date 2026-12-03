@@ -14,7 +14,7 @@ UIViewAutoresizingFlexibleTopMargin = 1 << 3
 UIViewAutoresizingFlexibleHeight = 1 << 4
 UIViewAutoresizingFlexibleBottomMargin = 1 << 5
 
-class ViewCore():
+class ViewCore:
 
     def init(self):
         self._name = None
@@ -339,7 +339,7 @@ class ViewCore():
 
     def wait_modal(self):
         if will_block(None):
-            return None
+            return
 
         self.modal = waitModal()
         self.modal.wait()
@@ -406,8 +406,7 @@ class ViewCore():
                         dprint('sv', sv.height)
                         dprint(r)
                         h = round(ty + th - r[1],2)
-                        if h < 0:
-                            h = 0
+                        h = max(h, 0)
                         dprint('kbh', h)
                         sv.content_inset = (0, 0, h, 0)
 

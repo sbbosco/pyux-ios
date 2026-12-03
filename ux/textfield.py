@@ -1,5 +1,5 @@
+from collections.abc import Callable
 from ctypes import c_int
-from typing import Callable
 
 from rubicon.objc import (
     SEL,

@@ -1,7 +1,7 @@
 from .uikit import UIFont
 
 
-class Font():
+class Font:
 
     def named(font):
         if isinstance(font, tuple):

@@ -7,7 +7,7 @@ from .uikit import (
 )
 
 
-class TableViewCell():
+class TableViewCell:
     def __init__(self, style='default', **kwargs):
         if style == 'default':
             self.style = UITableViewCellStyleDefault

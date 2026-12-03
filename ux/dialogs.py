@@ -15,7 +15,7 @@ from .uikit import (
 
 asyncq = ux.asyncq
 
-class dialogs():
+class dialogs:
     def __init__(self):
         pass
 
@@ -279,7 +279,7 @@ class dialogs():
 
         xmark = ux.Image.named('system:xmark')
 
-        class TextFieldDelegate (object):
+        class TextFieldDelegate :
             def textfield_should_begin_editing(textfield):
                 result = did_begin(textfield)
                 return result
@@ -324,9 +324,7 @@ class dialogs():
                             parms[fields[i]['key']] = str(fld[f].text)
                         else:
                             parms[fields[i]['key']] = fld[f].dateobj
-                    elif item['type'] == 'datetime':
-                        parms[fields[i]['key']] = fld[f].dateobj
-                    elif item['type'] == 'time':
+                    elif item['type'] == 'datetime' or item['type'] == 'time':
                         parms[fields[i]['key']] = fld[f].dateobj
                     elif item['type'] == 'int':
                         parms[fields[i]['key']] = int(str(fld[f].text))
@@ -521,8 +519,7 @@ class dialogs():
             update_kb_height(kbh)
 
         def update_kb_height(h):
-            if h < 0:
-                h = 0
+            h = max(h, 0)
             form.content_inset = (0, 0, h, 0)
 
         container = ux.View()
@@ -544,9 +541,7 @@ class dialogs():
             x, y, w, h = frame
         else:
             winw, winh = ux.get_window_size()
-            if winw < 580:
-                w, h = (winw, winh)
-            elif winh < 640:
+            if winw < 580 or winh < 640:
                 w, h = (winw, winh)
             else:
                 w, h = (580, 640)

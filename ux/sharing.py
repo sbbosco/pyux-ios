@@ -7,7 +7,7 @@ NSItemProvider = ObjCClass("NSItemProvider")
 UIActivityItemsConfiguration = ObjCClass("UIActivityItemsConfiguration")
 UIActivityViewController = ObjCClass("UIActivityViewController")
 
-class ShareSheet():
+class ShareSheet:
     def __init__(self, type='text', data=None, result=None, callback=None):
 
         self.native = None

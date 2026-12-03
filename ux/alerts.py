@@ -22,7 +22,7 @@ from .uikit import (
 )
 
 
-class AlertDialog():
+class AlertDialog:
     def __init__(self, window, title, message, callback=None):
         self.responses = {}
         self.callback = callback
@@ -381,7 +381,6 @@ def hud_alert(message='', icon='success', duration=1.8):
         ctrl.definesPresentationContext = True
         hv.present('popover', hide_title_bar=True)
         waitfor(_close, status, interval=0.1, duration=duration)
-        return None
     _hud_alert(duration=duration)
 
 
