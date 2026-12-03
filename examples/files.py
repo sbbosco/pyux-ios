@@ -34,11 +34,11 @@ class FileOps :
                 if os.path.isfile(newfile):
                     return 'error'
                 try:
-                    f = open(newfile, 'w')
-                    f.close()
+                    with open(newfile, 'w'):
+                        pass
                 except OSError:
                     return 'error'
-        except Exception:
+        except OSError:
             return 'error'
         return 'ok'
 
@@ -58,23 +58,22 @@ class FileOps :
 
     def pastecut(self, path):
         self.CutCopy = None
-        r = 0
+
         for row in self.filelist:
             try:
                 if row[2]==0:
                     shutil.move(row[0] + os.sep + row[1], path + os.sep + row[1])
                 else:
                     shutil.move(row[0] + os.sep + row[1], path)
-            except Exception:
+            except OSError:
                 print("Exception: ",str(sys.exc_info()))
                 console.hud_alert(str(sys.exc_info()))
                 return 'error'
-            r += 1
+
         return 'ok'
 
     def pastecopy(self, path):
         self.CutCopy = None
-        r = 0
         for row in self.filelist:
             destpath = path + os.sep + row[1]
             try:
@@ -82,13 +81,13 @@ class FileOps :
                     shutil.copytree(row[0] + os.sep + row[1], destpath)
                 else:
                     shutil.copy2(row[0] + os.sep + row[1], destpath)
-            except Exception:
+            except OSError:
                 console.hud_alert(str(sys.exc_info()))
                 print(path)
                 print(self.filelist)
                 print ("Exception copy",str(sys.exc_info()))
                 return 'error'
-            r += 1
+
         return 'ok'
 
     def delete(self):
@@ -105,7 +104,7 @@ class FileOps :
                 else:
                     # delete file
                     os.remove(row[0] + os.sep + row[1])
-            except Exception:
+            except OSError:
                 print("Exception ",str(sys.exc_info()))
                 return 'error'
 
@@ -144,7 +143,7 @@ class FilesView:
         self.tv.data = []
         try:
             _, folders, files = next(os.walk(path))
-        except Exception:
+        except OSError:
             print('access denied')
             console.hud_alert('access denied')
             return
@@ -183,8 +182,8 @@ class FilesView:
                 'accessory_type': 'detail_button', 'image':fileimg}
 
     def table_did_select(self, sender):
-        print('row %s selected' % str(self.tv.selected_row))
-        section, row = self.tv.selected_row
+        print(f'row {self.tv.selected_row!s} selected')
+        _section, row = self.tv.selected_row
         ftype = self.tv.data[row]['type']
         if ftype == 'folder':
             dirname = self.tv.data[row]['title']
@@ -322,7 +321,7 @@ class FilesView:
             fullnew = self.path + os.sep + response['name']
             try:
                 os.rename(fullfile,fullnew)
-            except Exception:
+            except OSError:
                 console.hud_alert('error')
             self.refresh(self.path)
 
