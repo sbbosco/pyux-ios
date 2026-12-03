@@ -71,9 +71,9 @@ class TableView1:
             self.edit_button.title = 'Edit'
 
     def table_did_select(self, sender):
-        print('row %d selected' % self.tv.selected_rows[0][1])
+        print(f'row {self.tv.selected_rows[0][1]!s} selected')
 
     def table_accessory_action(self, sender):
-        print('accessory row %d selected' % self.tv.selected_rows[0][1])
+        print(f'accessory row {self.tv.selected_rows[0][1]!s} selected')
 
 table = TableView1()
