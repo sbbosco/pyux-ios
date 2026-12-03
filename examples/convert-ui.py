@@ -2,7 +2,8 @@ import time
 
 import ux as ui
 import ux.alerts as console
-import ux.keychain as keychain
+from ux import keychain
+#import ux.keychain as keychain
 from ux.dialogs import dialogs
 
 
