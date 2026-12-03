@@ -9,7 +9,7 @@ import ux.alerts as console
 from ux.dialogs import dialogs
 
 
-class FileOps (object):
+class FileOps :
     def __init__(self):
         self.filelist = []
         self.typelist = []
@@ -28,7 +28,7 @@ class FileOps (object):
             if newtype == 'folder':
                 try:
                     os.mkdir(newfile)
-                except IOError:
+                except OSError:
                     return 'error'
             else:
                 if os.path.isfile(newfile):
@@ -36,7 +36,7 @@ class FileOps (object):
                 try:
                     f = open(newfile, 'w')
                     f.close()
-                except IOError:
+                except OSError:
                     return 'error'
         except Exception:
             return 'error'
@@ -98,7 +98,7 @@ class FileOps (object):
                     # delete folder
                     path = row[0] + os.sep + row[1] + os.sep
                     if os.name == 'nt':
-                        os.system('rmdir /S /Q \"{}\"'.format(path))
+                        os.system(f'rmdir /S /Q \"{path}\"')
                     else:
                         path = row[0] + os.sep + row[1]
                         shutil.rmtree(path)
@@ -112,7 +112,7 @@ class FileOps (object):
         self.filelist = []
         return 'ok'
 
-class FilesView():
+class FilesView:
     def __init__(self, name, path, rootpath, fileops, level):
         self.name = name
         self.path = path
@@ -388,7 +388,7 @@ else:
     folderimg = 'folder'
     fileimg = 'file'
 
-class NavView():
+class NavView:
     def __init__(self, name, localpath, rootpath):
         local = FilesView('Local', localpath, rootpath, fileops, 0)
 
@@ -400,7 +400,7 @@ class NavView():
             nav.present('sheet', right_close_button=True, topbar=True, title='Files')
 
 
-class UxApp():
+class UxApp:
 
     def __init__(self):
         NavView('Nav', localpath, rootpath)

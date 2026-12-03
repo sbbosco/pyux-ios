@@ -36,7 +36,7 @@ class Launcher:
         self.dsitems = []
         try:
             _, _folders, files = next(os.walk(self.path))
-        except Exception as e:
+        except OSError as e:
             print(f'access denied: {e}')
             return
 
