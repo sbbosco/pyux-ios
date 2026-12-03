@@ -56,14 +56,14 @@ def asyncq(fn):
     blockq = Block(fn, None, (objc_id))
     libobjc.dispatch_async(dispatch_get_main_queue(), blockq)
 
-global blockq
+#global blockq
 
 def dprint(*args):
     if options['debuglevel'] > 0:
         print('debug: ', args)
 
-py3kit = True if 'Pythonista3.app' in sys.executable else False
-pyto = True if 'Pyto.app' in sys.executable else False
+py3kit = 'Pythonista3.app' in sys.executable
+pyto = 'Pyto.app' in sys.executable
 
 if py3kit:
     media_path = os.path.join(os.path.dirname(sys.executable), 'Media')
@@ -232,6 +232,7 @@ class waitModal:
     def wait(self, interval=0.3, duration=3):
         waitcount = 0
         for n in range(int(duration/interval)):
+            # ruff: disable[BLE001]
             try:
                 time.sleep(interval)
                 dprint('wait -|-', n)
@@ -244,6 +245,7 @@ class waitModal:
             except Exception:
                 dprint("Exception ",str(sys.exc_info()))
                 break
+            # ruff: enable[BLE001]
         if not self.done:
             self.semaphore.acquire()
 
