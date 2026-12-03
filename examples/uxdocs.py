@@ -5,7 +5,7 @@ import json
 import ux
 
 sw, sh = ux.get_window_size()
-w = 580 if sw > 580 else sw
+w = min(sw, 580)
 
 print(ux.get_window_traits()['idiom'])
 if ux.get_window_traits()['hsize_class'] == 'compact':
@@ -14,7 +14,9 @@ if ux.get_window_traits()['hsize_class'] == 'compact':
 with open('./uxdocs.json') as in_file:
     uxdocs = json.load(in_file)
 
-def loadConfig(file, config={}):
+def loadConfig(file, config=None):
+    if config is None:
+        config = {}
     config = collections.OrderedDict(config.copy())
     cp = configparser.ConfigParser(dict_type=collections.OrderedDict, interpolation=None)
     cp.read(file)
@@ -105,7 +107,7 @@ class DocViewer(ux.WebView):
     def webview_did_finish_load(self, webview):
         print('webview_did_finish_load...')
 
-class TableView2():
+class TableView2:
 
     def __init__(self, parent, key):
         self.parent = parent
@@ -130,7 +132,7 @@ class TableView2():
         for i, key in enumerate(cls.keys()):
             if isinstance(cls[key], dict):
                 rows = []
-                for fn in cls[key].keys():
+                for fn in cls[key]:
                     subtitle = str(cls[key][fn])
                     style = 'default' if subtitle == '--' else 'subtitle'
                     rows.append({'title':fn,
@@ -146,7 +148,7 @@ class TableView2():
         self.tv.reload()
 
     def table_did_select(self, sender):
-        print('row %d selected' % self.tv.selected_rows[0][1])
+        print(f'row {self.tv.selected_rows[0][1]!s} selected')
         sec, row = self.tv.selected_rows[0]
         self.webview.disable_zoom()
         html = htmldef.get(str(self.tv.name).lower() + '.' + self.tv.data[sec][1][row]['title'], None)
@@ -158,7 +160,7 @@ class TableView2():
         self.parent.show_secondary(None)
 
     def table_accessory_action(self, sender):
-        print('accessory row %d selected' % self.tv.selected_rows[0][1])
+        print(f'accessory row {self.tv.selected_rows[0][1]!s} selected')
 
     def tableview_cell_for_row(self, tableview, section, row):
         return self.tv.data[section][1][row]
@@ -172,7 +174,7 @@ class TableView2():
     def tableview_number_of_rows(self, tableview, section):
         return len(self.tv.data[section][1])
 
-class TableView1():
+class TableView1:
 
     def __init__(self, parent):
         self.parent = parent
@@ -216,17 +218,17 @@ class TableView1():
         self.tv.reload()
 
     def table_did_select(self, sender):
-        print('row %d selected' % self.tv.selected_rows[0][1])
-        section, row = self.tv.selected_row
+        print(f'row {self.tv.selected_rows[0][1]!s} selected')
+        _section, row = self.tv.selected_row
         self.parent.table2.key = self.dsitems[row]['key']
         self.parent.table2.refresh()
         self.parent.show_supplementary(None)
 
     def table_accessory_action(self, sender):
-        print('accessory row %d selected' % self.tv.selected_rows[0][1])
+        print(f'accessory row {self.tv.selected_rows[0][1]!s} selected')
 
 
-class UXDocs():
+class UXDocs:
 
     def __init__(self):
         print('begin')
