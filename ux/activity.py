@@ -10,13 +10,13 @@ class ActivityIndicator(ViewCore):
     def __init__(self, **kwargs):
         self.native = UIActivityIndicatorView.alloc().initWithActivityIndicatorStyle(ACTIVITY_INDICATOR_STYLE_WHITE_LARGE)
         self.native.interface = self
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'style':
-                self.style = kwargs[arg]
+                self.style = value
             elif arg == 'hides_when_stopped':
-                self.hides_when_stopped = kwargs[arg]
+                self.hides_when_stopped = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('invalid label argument: ' + arg)
 
     @property
