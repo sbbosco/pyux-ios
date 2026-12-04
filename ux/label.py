@@ -24,25 +24,25 @@ class Label(ViewCore):
         self.native.interface = self
         self.native.lineBreakMode = NSLineBreakByWordWrapping
         self.native.frame = CGRect(CGPoint(20, 60), CGSize(60, 40))
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             elif arg == 'font':
-                self.font = kwargs[arg]
+                self.font = value
             elif arg == 'text':
-                self.text = kwargs[arg]
+                self.text = value
             elif arg == 'text_color':
-                self.text_color = kwargs[arg]
+                self.text_color = value
             elif arg == 'line_break_mode':
-                self.line_break_mode = kwargs[arg]
+                self.line_break_mode = value
             elif arg == 'number_of_lines':
-                self.number_of_lines = kwargs[arg]
+                self.number_of_lines = value
             elif arg == 'scales_font':
-                self.scales_font = kwargs[arg]
+                self.scales_font = value
             elif arg == 'min_font_scale':
-                self.min_font_scale = kwargs[arg]
+                self.min_font_scale = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('invalid label argument: ' + arg)
 
     @property
