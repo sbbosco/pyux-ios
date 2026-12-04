@@ -114,7 +114,7 @@ class ViewCore:
         self.controller.dismissViewControllerAnimated_completion_(True, None)
 
     def convert_rect(self, frame, from_view=None, to_view=None):
-        fx, fy, fw, fh = frame
+        fx, fy, _fw, fh = frame
         rect = CGRect(CGPoint(fx, fy), CGSize(fh, fy))
         if from_view:
             newrect = self.native.convertRect(rect, fromView=from_view.native)
@@ -211,9 +211,7 @@ class ViewCore:
     @property
     def left_button_items(self):
         dprint('left')
-        if self.left_items:
-            return True
-        return False
+        return bool(self.left_items)
 
     @left_button_items.setter
     def left_button_items(self, btnitems):
@@ -237,12 +235,13 @@ class ViewCore:
 
     @property
     def navigation_view(self):
-        return self.controller.navigationController.interface
+        #return self.controller.navigationController.interface
+        # ruff: disable[BLE001]
         try:
             return self.controller.navigationController.interface
         except Exception:
-
             return None
+        # ruff: enable[BLE001]
 
     def present(self, style='sheet', animated=True, popover_item=None,
             popover_location=None, hide_title_bar=False,
@@ -259,8 +258,8 @@ class ViewCore:
             self.controller.view.addSubview(self.native)
 
         if hide_title_bar:
-            if not style == 'fullscreen':
-                x, y, w, h = self.frame
+            if style != 'fullscreen':
+                _x, _y, _w, _h = self.frame
 
             if style == 'sheet':
                 self.controller.setModalPresentationStyle_(2)
@@ -301,9 +300,7 @@ class ViewCore:
     @property
     def right_button_items(self):
         dprint('right')
-        if self.right_items:
-            return True
-        return False
+        return bool(self.right_items)
 
     @right_button_items.setter
     def right_button_items(self, btnitems):
@@ -330,10 +327,12 @@ class ViewCore:
     def subviews(self):
         views = []
         for view in self.native.subviews():
+            # ruff: disable[BLE001]
             try:
                 views.append(view.interface)
             except Exception:
                 dprint('type err', view)
+            # ruff: enable[BLE001]
 
         return tuple(views)
 
@@ -401,7 +400,7 @@ class ViewCore:
                 if isinstance(sv, TextView):
                     dprint(type(sv))
                     if sv._auto_content_inset:
-                        tx, ty, tw, th = sv.frame
+                        _tx, ty, _tw, th = sv.frame
                         r = convert_rect(kbframe, to_view=self)
                         dprint('sv', sv.height)
                         dprint(r)
@@ -413,17 +412,8 @@ class ViewCore:
             self.keyboard_will_change(kbframe)
 
     def keyboard_will_hide(self, notification):
-        from .textview import TextView
         kbrect = notification.userInfo.objectForKey('UIKeyboardFrameEndUserInfoKey').CGRectValue
         kbframe = (kbrect.origin.x, kbrect.origin.y, kbrect.size.width, kbrect.size.height)
-
-        for sv in self.subviews:
-            if isinstance(sv, TextView):
-                if sv._auto_content_inset:
-                    dprint(type(sv))
-                    dprint('kbh', 0)
-                    sv.content_inset = (0, 0, 0, 0)
-
         self.keyboard_will_change(kbframe)
 
     def keyboard_will_change(self, kbframe):
