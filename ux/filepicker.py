@@ -45,7 +45,9 @@ def get_filepicker():
         return uxFilePicker
 
 class FilePicker:
-    def __init__(self, types=['public.item'], result=None, return_native=False, callback=None):
+    def __init__(self, types=None, result=None, return_native=False, callback=None):
+        if types is None:
+            types = ['public.item']
         picktypes = self.types(types)
         self.resultfn = result
         self.return_native = return_native
