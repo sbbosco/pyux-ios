@@ -88,40 +88,40 @@ class TextField(ViewCore):
             forControlEvents=UIControlEventEditingChanged
         )
 
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'action':
-                if isinstance(kwargs[arg], Callable):
-                    self.action = kwargs[arg]
+                if isinstance(value, Callable):
+                    self.action = value
                 else:
                     print('action must be callable')
             elif arg == 'alignment':
-                self.alignment = kwargs[arg]
+                self.alignment = value
             elif arg == 'autocapitalization_type':
-                self.autocapitalization_type = kwargs[arg]
+                self.autocapitalization_type = value
             elif arg == 'autocorrection_type':
-                self.autocorrection_type = kwargs[arg]
+                self.autocorrection_type = value
             elif arg == 'bordered':
-                self.bordered = kwargs[arg]
+                self.bordered = value
             elif arg == 'clear_button_mode':
-                self.clear_button_mode = kwargs[arg]
+                self.clear_button_mode = value
             elif arg == 'enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             elif arg == 'font':
-                self.font = kwargs[arg]
+                self.font = value
             elif arg == 'keyboard_type':
-                self.keyboard_type = kwargs[arg]
+                self.keyboard_type = value
             elif arg == 'placeholder':
-                self.placeholder = kwargs[arg]
+                self.placeholder = value
             elif arg == 'secure':
-                self.secure = kwargs[arg]
+                self.secure = value
             elif arg == 'spellchecking_type':
-                self.spellchecking_type = kwargs[arg]
+                self.spellchecking_type = value
             elif arg == 'text':
-                self.text = kwargs[arg]
+                self.text = value
             elif arg == 'text_color':
-                self.text_color = kwargs[arg]
+                self.text_color = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('Invalid textfield argument: ' + arg)
 
     def textfield_should_begin_editing(self, textfield):
@@ -201,10 +201,7 @@ class TextField(ViewCore):
 
     @property
     def bordered(self) -> bool:
-        if self.native.borderStyle > 0:
-            return True
-        else:
-            return False
+        return self.native.borderStyle > 0
 
     @bordered.setter
     def bordered(self, value):
@@ -278,9 +275,7 @@ class TextField(ViewCore):
     @property
     def secure(self) -> str:
         issecure = py_from_ns(self.native.textInputTraits().valueForKey('secureTextEntry'))
-        if issecure == 1:
-            return True
-        return False
+        return issecure == 1
 
     @secure.setter
     def secure(self, value):
