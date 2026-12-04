@@ -19,7 +19,9 @@ class dialogs:
     def __init__(self):
         pass
 
-    def pick_document(types=['public.item'], return_native=False, callback=None):
+    def pick_document(types=None, return_native=False, callback=None):
+        if types is None:
+            types = ['public.item']
         if will_block(callback):
             return None
 
@@ -202,9 +204,8 @@ class dialogs:
                     fkitem['id'] = item[0]
                     fkitem['value'] = item[1]
 
-                if field is not None:
-                    if callback:
-                        field.text = item[1]
+                if field is not None and callback:
+                    field.text = item[1]
 
             close_view(None, result)
 
@@ -239,7 +240,7 @@ class dialogs:
         tb.did_close = did_close
         tb.delete_enabled = False
         if frame:
-            x, y, w, h = frame
+            _x, _y, w, h = frame
             dprint('frame', frame)
             tb.controller.preferredContentSize = CGSize(w, h)
         else:
@@ -265,7 +266,9 @@ class dialogs:
 
         return None
 
-    def form_dialog(title='', fields=[], sections=None, done_button_title='Done', frame=None, listdone=None, callback=None):
+    def form_dialog(title='', fields=None, sections=None, done_button_title='Done', frame=None, listdone=None, callback=None):
+        if fields is None:
+            fields = []
         if will_block(callback):
             return None
 
@@ -460,7 +463,7 @@ class dialogs:
             fld[fldnum].text = value
 
         def layout():
-            x, y, w, h = form.frame
+            _x, _y, _w, _h = form.frame
 
         def cell_font():
             cell = UITableViewCell.alloc().initWithStyle_reuseIdentifier_(UITableViewCellStyleValue1, "rowtemp")
@@ -508,7 +511,7 @@ class dialogs:
                 return -1
 
         def kb_frame_will_change(kbframe):
-            kbx, kby, kbw, kbh = kbframe
+            _kbx, _kby, _kbw, kbh = kbframe
             r = ux.convert_rect(kbframe, to_view=container)
 
             if kbh > 0:
@@ -538,7 +541,7 @@ class dialogs:
         form.layout = layout
         tbldata = []
         if frame:
-            x, y, w, h = frame
+            _x, _y, w, h = frame
         else:
             winw, winh = ux.get_window_size()
             if winw < 580 or winh < 640:
@@ -602,7 +605,8 @@ class dialogs:
                         fld[i].text = item['value'][:10]
                     else:
                         if type(value) is date:
-                            value = datetime.combine(value, datetime.today().time())
+                            #value = datetime.combine(value, datetime.today().time())
+                            value = datetime.combine(value, datetime.now().astimezone().time())
                         if type(value) is time:
                             value = datetime.combine(date.today(), value)
                         fld[i].dateobj = value
@@ -631,7 +635,7 @@ class dialogs:
                     fld[i].text = str(item.get('value', ''))
                     fld[i].tag = i
                 else:
-                    print('%s is an invalid type parameter' % str(item['type']))
+                    print('{} is an invalid type parameter'.format(str(item['type'])))
                     break
 
                 if item['type'] not in ('check', 'textarea', 'textview'):
