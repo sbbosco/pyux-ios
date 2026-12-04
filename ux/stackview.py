@@ -4,6 +4,7 @@ from .uikit import NSLayoutConstraint, UILayoutConstraintAxis, UIStackView
 from .viewcore import ViewCore
 
 
+# ruff: disable[PIE796]
 class UIStackViewAlignment(Enum):
     Fill = 0
     Leading = 1
@@ -20,22 +21,23 @@ class UIStackViewDistribution(Enum):
     FillProportionally = 2
     EqualSpacing = 3
     EqualCentering = 4
+# ruff: enable[PIE796]
 
 class StackView(ViewCore):
     def __init__(self, **kwargs):
         self.init()
         self.native = UIStackView.alloc().init()
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'alignment':
-                self.alignment = kwargs[arg]
+                self.alignment = value
             elif arg == 'axis':
-                self.axis = kwargs[arg]
+                self.axis = value
             elif arg == 'distribution':
-                self.distribution = kwargs[arg]
+                self.distribution = value
             elif arg == 'spacing':
-                self.spacing = kwargs[arg]
+                self.spacing = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('invalid stackview argument: ' + arg)
 
     @property
