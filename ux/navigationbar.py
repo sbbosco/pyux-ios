@@ -44,13 +44,13 @@ class NavigationBar(ViewCore):
         self.native.interface = self
         self.controller = None
         self.textAttributes = {}
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'tint_color':
-                self.bar_color = kwargs[arg]
+                self.bar_color = value
             elif arg == 'bar_color':
-                self.tint_color = kwargs[arg]
+                self.tint_color = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('invalid button argument: ' + arg)
 
     @property
