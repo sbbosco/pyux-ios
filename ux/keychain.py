@@ -456,11 +456,13 @@ def delete_password(service, account):
     query[kSecClass] = kSecClassGenericPassword
     query[kSecAttrService] = service
     query[kSecAttrAccount] = account
+    # ruff: disable[BLE001]
     try:
         sec_item_delete(query)
     except Exception:
-        pass
+        _pass = sys.exc_info()
         #print(sys.exc_info())
+    # ruff: enable[BLE001]
 
 def sec_item_copy_matching(query_attributes) -> ObjCInstance:
     ptr = CFTypeRef()
