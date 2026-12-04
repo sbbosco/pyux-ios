@@ -77,10 +77,7 @@ class ListDataSource :
         return self.delete_enabled
 
     def tableview_can_edit(self, tableview, section, row):
-        if self.delete_enabled or self.move_enabled:
-            return True
-        else:
-            return False
+        return bool(self.delete_enabled or self.move_enabled)
 
     def tableview_can_move(self, tv, section, row):
         return self.move_enabled
