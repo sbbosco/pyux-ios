@@ -43,10 +43,9 @@ class SplitView:
 
         colnum = self.column_int(column)
 
-        if isinstance(view, TabBar):
-            if colnum != 2:
-                print('TabBar can not be assigned to primary or supplementary columns')
-                return
+        if isinstance(view, TabBar) and colnum != 2:
+            print('TabBar can not be assigned to primary or supplementary columns')
+            return
 
         def setvc(self_):
             self.controller.setViewController_forColumn_(view.controller, colnum)
