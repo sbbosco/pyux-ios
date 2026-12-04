@@ -40,15 +40,15 @@ class Slider(ViewCore):
             | UIControlEventTouchCancel,
         )
 
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             elif arg == 'action':
-                self.action = kwargs[arg]
+                self.action = value
             elif arg == 'value':
-                self.value = kwargs[arg]
+                self.value = value
             else:
-                self.viewattrs(arg, kwargs[arg])
+                self.viewattrs(arg, value)
 
     def action(self, sender):
         pass
