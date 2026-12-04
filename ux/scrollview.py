@@ -10,11 +10,11 @@ class ScrollView(ViewCore):
     def __init__(self, **kwargs):
         self.native = UIScrollView.alloc().init()
         self.native.interface = self
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'scroll_enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             else:
-                self.viewattrs(arg, kwargs[arg])
+                self.viewattrs(arg, value)
 
         self.controller = None
         self.name = None
