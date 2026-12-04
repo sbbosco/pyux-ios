@@ -175,6 +175,7 @@ class NavigationView:
         dprint('done')
 
     def left_button_items(self):
+        # ruff: disable[PERF402]
         dprint('left nav')
         imgx = Image.named('system:xmark')
         btnx = ButtonItem(image=imgx, action=self.close)
@@ -184,8 +185,10 @@ class NavigationView:
             for item in self.view.controller.navigationItem.leftBarButtonItems:
                 leftitems.append(item)
         self.view.controller.navigationItem.leftBarButtonItems = leftitems
+        # ruff: enable[PERF402]
 
     def right_button_items(self):
+        # ruff: disable[PERF402]
         dprint('right nav')
         imgx = Image.named('system:xmark')
         btnx = ButtonItem(image=imgx, action=self.close)
@@ -194,6 +197,7 @@ class NavigationView:
             for item in self.view.controller.navigationItem.rightBarButtonItems:
                 rightitems.append(item)
         self.view.controller.navigationItem.rightBarButtonItems = rightitems
+        # ruff: enable[PERF402]
 
     def layout(self):
         dprint('layout')
