@@ -225,12 +225,12 @@ class TableView(ViewCore):
         self.move_enabled = True
 
         dprint('tableview')
-        for arg in kwargs:
-            if self.viewattrs(arg, kwargs[arg]):
+        for arg, value in kwargs.items():
+            if self.viewattrs(arg, value):
                 continue
             """
             if arg == 'name':
-                self.name = kwargs[arg]
+                self.name = value
             """
 
     @property
@@ -290,7 +290,7 @@ class TableView(ViewCore):
 
     @content_inset.setter
     def content_inset(self, value):
-        t, left, b, r = value
+        _t, _l, b, _r = value
         def _async(_self):
             contentInset = self.native.contentInset
             contentInset.bottom = b
@@ -454,12 +454,14 @@ class TableView(ViewCore):
             return None
         for item in selected_rows:
             section_row = ObjCInstance(item)
+            # ruff: disable[BLE001]
             try:
                 sec = section_row.section
                 row = section_row.row
             except Exception:
                 sec = section_row.section()
                 row = section_row.row()
+            # ruff: enable[BLE001]
             rowset.append((sec, row))
 
         return rowset[0]
@@ -480,12 +482,14 @@ class TableView(ViewCore):
             return None
         for item in selected_rows:
             section_row = ObjCInstance(item)
+            # ruff: disable[BLE001]
             try:
                 sec = section_row.section
                 row = section_row.row
             except Exception:
                 sec = section_row.section()
                 row = section_row.row()
+            # ruff: enable[BLE001]
             rowset.append((sec, row))
 
         return rowset
@@ -518,7 +522,7 @@ class TableView(ViewCore):
             return value.native
         elif isinstance(value, dict):
             pass
-
+        # ruff: disable[SIM102]
         cellstyle = value.get('style', 'default')
         if cellstyle == 'subtitle':
             cell = tableView.dequeueReusableCellWithIdentifier_("row")
@@ -567,7 +571,7 @@ class TableView(ViewCore):
                     backgroundConfig = UIBackgroundConfiguration.listPlainCellConfiguration()
                     backgroundConfig.tintColor = UIColor.grayColor
                     cell.backgroundConfiguration = backgroundConfig
-
+        # ruff: enable[SIM102]
 
         if value.get('accessory', None):
             value['accessory_type'] = value['accessory']
@@ -585,9 +589,8 @@ class TableView(ViewCore):
             pass
 
         img = value.get('image', None)
-        if isinstance(img, ObjCInstance):
-            if img.description[1:9] == 'UIImage:':
-                cell.imageView.image = img
+        if isinstance(img, ObjCInstance) and img.description[1:9] == 'UIImage:':
+            cell.imageView.image = img
 
         if value.get('text_color', None):
             ncolor = uicolor(value['text_color'])
@@ -609,7 +612,7 @@ class TableView(ViewCore):
 
         if indexPath.row == -1:
             dprint('row 0')
-            for key in cell.objc_class.instance_method_ptrs.keys():
+            for key in cell.objc_class.instance_method_ptrs:
                 if 'will' in key:
                     dprint(key)
 
@@ -654,10 +657,7 @@ class TableView(ViewCore):
             self.edit_action(self)
 
     def tableview_can_edit(self, tableview, section, row):
-        if self.delete_enabled or self.move_enabled:
-            return True
-        else:
-            return False
+        return bool(self.delete_enabled or self.move_enabled)
 
     def tableview_can_move(self, tableview, section, row):
         return self.move_enabled
