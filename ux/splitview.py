@@ -68,7 +68,7 @@ class SplitView:
             asyncq(setvc)
 
     def present(self, style='sheet'):
-        sw, sh = get_window_size()
+        sw, _sh = get_window_size()
         w = 1200 if sw > 800 else sw
         if style == 'fullscreen':
             self.controller.setModalPresentationStyle_(0)
