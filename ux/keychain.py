@@ -1,5 +1,3 @@
-#!python3
-
 """
 adapted from: https://gist.github.com/zrzka/d1da1dccd626643526747407a0e35135
 """
