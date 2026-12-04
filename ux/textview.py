@@ -68,37 +68,37 @@ class TextView(ViewCore):
         self.native.delegate = self.native
         self._auto_content_inset = True
 
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'alignment':
-                self.alignment = kwargs[arg]
+                self.alignment = value
             elif arg == 'autocapitalization_type':
-                self.autocapitalization_type = kwargs[arg]
+                self.autocapitalization_type = value
             elif arg == 'autocorrection_type':
-                self.autocorrection_type = kwargs[arg]
+                self.autocorrection_type = value
             elif arg == 'auto_content_inset':
-                self.auto_content_inset = kwargs[arg]
+                self.auto_content_inset = value
             elif arg == 'editable':
-                self.editable = kwargs[arg]
+                self.editable = value
             elif arg == 'font':
-                self.font = kwargs[arg]
+                self.font = value
             elif arg == 'keyboard_type':
-                self.keyboard_type = kwargs[arg]
+                self.keyboard_type = value
             elif arg == 'selectable':
-                self.selectable = kwargs[arg]
+                self.selectable = value
             elif arg == 'selected_range':
-                self.selected_range = kwargs[arg]
+                self.selected_range = value
             elif arg == 'spellchecking_type':
-                self.spellchecking_type = kwargs[arg]
+                self.spellchecking_type = value
             elif arg == 'text':
-                self.text = kwargs[arg]
+                self.text = value
             elif arg == 'text_color':
-                self.text_color = kwargs[arg]
+                self.text_color = value
             else:
-                if not self.viewattrs(arg, kwargs[arg]):
+                if not self.viewattrs(arg, value):
                     print('Invalid textfield argument: ' + arg)
 
     def keyboard_will_change(self, kbframe):
-        kbx, kby, kbw, kbh = kbframe
+        _kbx, _kby, _kbw, _kbh = kbframe
         #print('-kbh-', kbh)
 
     def update_kb_height(self, h):
@@ -112,7 +112,7 @@ class TextView(ViewCore):
 
     @content_inset.setter
     def content_inset(self, value):
-        t, left, b, r = value
+        _t, _l, b, _r = value
         def _async(_self):
             contentInset = self.native.contentInset
             contentInset.bottom = b
