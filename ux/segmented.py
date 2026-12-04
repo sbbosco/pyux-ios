@@ -32,26 +32,26 @@ class SegmentedControl(ViewCore):
         self.native.interface = self
         self.textAttributes = {}
         self.native.addTarget(self.native, action=SEL('onPress:'), forControlEvents=UIControlEventValueChanged)
-        for arg in kwargs:
+        for arg, value in kwargs.items():
             if arg == 'enabled':
-                self.enabled = kwargs[arg]
+                self.enabled = value
             elif arg == 'font':
-                self.font = kwargs[arg]
+                self.font = value
             elif arg == 'highlight_color':
-                self.highlight_color = kwargs[arg]
+                self.highlight_color = value
             elif arg == 'segments':
-                self.segments = kwargs[arg]
+                self.segments = value
             elif arg == 'selected_index':
-                self.selected_index = kwargs[arg]
+                self.selected_index = value
             elif arg == 'tint_color':
-                self.tint_color = kwargs[arg]
+                self.tint_color = value
             elif arg == 'test':
                 self.test()
             else:
-                self.viewattrs(arg, kwargs[arg])
+                self.viewattrs(arg, value)
 
     def test(self):
-        w, h = get_window_size()
+        w, _h = get_window_size()
         self.frame = ((w - 220)/2, 50, 220, 40)
         self.segments = ['One', 'Two', 'Three']
         self.selected_index = 0
